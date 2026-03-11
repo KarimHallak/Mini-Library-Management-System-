@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { auth as authApi, ai as aiApi } from '../api';
+import { auth as authApi, ai as aiApi, getAssetUrl } from '../api';
 
 export default function Profile() {
   const { user, loading, login } = useAuth();
@@ -108,7 +108,7 @@ export default function Profile() {
         <div className="profile-picture-wrap">
           {pictureUrl && (
             <img
-              src={pictureUrl}
+              src={getAssetUrl(pictureUrl)}
               alt=""
               className={`profile-picture ${showPlaceholder ? 'profile-picture-hidden' : ''}`}
               onError={() => setImageError(true)}

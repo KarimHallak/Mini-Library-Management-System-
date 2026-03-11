@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Outlet, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { ai } from '../api';
+import { ai, getAssetUrl } from '../api';
 
 export default function Layout() {
   const { user, loading, logout } = useAuth();
@@ -85,7 +85,7 @@ export default function Layout() {
               <>
                 <Link to="/profile" className="header-user">
                   {user.profilePictureUrl ? (
-                    <img src={user.profilePictureUrl} alt="" className="header-avatar" />
+                    <img src={getAssetUrl(user.profilePictureUrl)} alt="" className="header-avatar" />
                   ) : (
                     <span className="header-avatar-placeholder">{user.name?.charAt(0)?.toUpperCase() || '?'}</span>
                   )}

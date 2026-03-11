@@ -1,4 +1,12 @@
-const API = '/api';
+const API = import.meta.env.VITE_API_URL || '/api';
+
+/** For production: resolve relative API paths (e.g. /api/avatar/1) to full backend URL */
+export function getAssetUrl(path) {
+  if (!path || path.startsWith('http')) return path || '';
+  const base = import.meta.env.VITE_API_URL;
+  if (!base) return path;
+  return base.replace(/\/api\/?$/, '') + path;
+}
 
 function getAuthHeader() {
   const token = localStorage.getItem('token');
